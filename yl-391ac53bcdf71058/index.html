@@ -24,8 +24,10 @@ h1{font-size:17px;font-weight:700}
 #vbox{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden}
 #player{position:absolute;inset:0;width:100%;height:100%}
 #bar{display:flex;align-items:center;gap:8px;padding:10px 14px;flex-wrap:wrap}
+#bar2{display:flex;gap:5px;padding:6px 0 0}
+#bar2 button{flex:1;background:var(--card);border:1px solid var(--line);color:var(--tx);border-radius:8px;padding:7px 4px;font-size:12.5px;white-space:nowrap}
 #bar1{display:flex;align-items:center;justify-content:space-between;gap:5px;padding:8px 0 0}
-#bar1 button{background:var(--card);border:1px solid var(--line);color:var(--tx);border-radius:8px;padding:8px 8px;font-size:13px;white-space:nowrap}
+#bar1 button{flex:0 0 auto;background:var(--card);border:1px solid var(--line);color:var(--tx);border-radius:8px;padding:8px 8px;font-size:13px;white-space:nowrap}
 #bar button{background:var(--card);border:1px solid var(--line);color:var(--tx);border-radius:8px;padding:7px 11px;font-size:13px}
 #cyc{background:var(--card);border:1px solid var(--line);color:var(--tx);border-radius:8px;padding:7px 11px;font-size:13px}
 #cyc.on,#cycTop.on{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700}
@@ -38,22 +40,24 @@ h1{font-size:17px;font-weight:700}
 
 #ktv{display:none;position:relative;min-height:calc(100vh - 300px);padding:18px 16px 70px;text-align:center;background:radial-gradient(120% 80% at 50% 0%,#3b1a5e 0%,#1a1040 45%,#080a1a 100%);overflow:hidden}
 body.ktv #ktv{display:block}
-body.ktv #bar,body.ktv #sinfo,body.ktv #lyrics,body.ktv footer,body.ktv #cycTop{display:none}
+body.ktv #sinfo,body.ktv #lyrics,body.ktv footer,body.ktv #cycTop{display:none}
 #ktvTop{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;text-align:left}
 #ktvTitle{font-size:19px;font-weight:800;letter-spacing:.5px;color:#fff;text-shadow:0 0 12px #ff5d8f}
 #ktvArt{font-size:12px;color:#c9b8ff;margin-top:2px}
 #ktvExit{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:999px;padding:6px 12px;font-size:12px;white-space:nowrap}
-#ktvMain{margin-top:34px;min-height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center}
-#ktvCur{font-size:clamp(26px,8.2vw,42px);font-weight:800;line-height:1.35;color:#fff;overflow-wrap:anywhere;text-shadow:0 2px 0 #000,0 0 18px rgba(0,0,0,.6)}
-#ktvCur span{color:#fff;transition:color .08s}
-#ktvCur span.on{color:#ff4f9a;text-shadow:0 0 14px #ff4f9a,0 2px 0 #000}
-#ktvRo{margin-top:10px;font-size:clamp(13px,3.8vw,17px);color:#8fd3ff;line-height:1.35;min-height:22px}
-#ktvDots{height:34px;font-size:26px;letter-spacing:10px;color:#ffd24a;text-shadow:0 0 12px #ffb300}
-#ktvNext{margin-top:36px;font-size:clamp(17px,5vw,24px);font-weight:600;color:#7d86b8;line-height:1.35}
-#ktvNextRo{font-size:12px;color:#566091;margin-top:4px}
+#ktvMain{margin-top:26px;min-height:230px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+#ktvRo{order:1;font-size:clamp(27px,8.4vw,42px);font-weight:800;line-height:1.3;color:#9fd8ff;letter-spacing:.3px;text-shadow:0 2px 0 #000,0 0 14px rgba(120,200,255,.35);margin-top:0}
+#ktvRo .w{display:inline-block;white-space:nowrap;margin:0 .22em}
+#ktvRo span.on{color:#ffd24a;text-shadow:0 0 10px #ffb300,0 0 22px #ff4f9a,0 2px 0 #000}
+#ktvCur{order:2;margin-top:14px;font-size:clamp(20px,6vw,30px);font-weight:700;line-height:1.35;color:#d8d2f5;overflow-wrap:anywhere;text-shadow:0 2px 0 #000}
+#ktvCur span{transition:color .08s}
+#ktvCur span.on{color:#ff4f9a;text-shadow:0 0 12px #ff4f9a,0 2px 0 #000}
+#ktvDots{order:0;height:34px;font-size:26px;letter-spacing:10px;color:#ffd24a;text-shadow:0 0 12px #ffb300}
+#ktvNext{margin-top:30px;font-size:clamp(15px,4.2vw,20px);font-weight:600;color:#8089b5;line-height:1.35}
+#ktvNextRo{font-size:clamp(17px,5.2vw,24px);font-weight:700;color:#a9b8ee;margin-top:6px;line-height:1.3}
 #ktvBar{position:absolute;left:0;right:0;bottom:0;height:5px;background:rgba(255,255,255,.1)}
 #ktvBar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff4f9a,#ffd24a)}
-body.noromaji #ktvRo,body.noromaji #ktvNextRo{display:none}
+body.noromaji #ktvRo,body.noromaji #ktvNextRo{font-size:clamp(17px,5.2vw,24px);font-weight:700;color:#a9b8ee;margin-top:6px;line-height:1.3}
 #ktvBtn.on{background:var(--acc)!important;border-color:var(--acc)!important;color:#fff;font-weight:700}
 #lyrics{padding:0 14px}
 .ln{padding:9px 12px;border-radius:10px;cursor:pointer;transition:background .15s,opacity .15s;opacity:.45}
@@ -75,16 +79,11 @@ footer{color:var(--dim);font-size:11px;padding:22px 16px 30px;line-height:1.6}
 <div id="stage">
   <div id="vwrap"><div id="vbox"><div id="player"></div></div>
     <div id="bar1"><button id="mBtn" type="button">−0.25s</button><span id="off">+0.00s</span><button id="pBtn" type="button">+0.25s</button><button id="roBtn" type="button">Romaji: on</button><button id="skip" type="button">⏭ Next</button></div>
-  </div>
-  <div id="bar">
-    <button id="cyc" type="button">🔁 Cycle: off</button>
-    <button id="ktvBtn" type="button">🎤 KTV mode</button>
-    <button id="rstBtn" type="button">Reset song</button>
-    <button id="expBtn" type="button">📧 Export offsets</button>
+    <div id="bar2"><button id="ktvBtn" type="button">🎤 KTV mode</button><button id="cyc" type="button">🔁 Cycle: off</button><button id="expBtn" type="button">📧 Export offsets</button></div>
   </div>
   <div id="ktv"><div id="ktvTop"><div><div id="ktvTitle"></div><div id="ktvArt">YOASOBI</div></div><button id="ktvExit" type="button">✕ Exit KTV</button></div>
     <div id="ktvMain"><div id="ktvDots"></div><div id="ktvCur"></div><div id="ktvRo"></div></div>
-    <div id="ktvNext"></div><div id="ktvNextRo"></div><div id="ktvBar"><i></i></div></div>
+    <div id="ktvNextRo"></div><div id="ktvNext"></div><div id="ktvBar"><i></i></div></div>
   <div id="syncMsg"></div>
   <textarea id="exp" rows="3" readonly></textarea>
   <div id="sinfo"></div>
@@ -131,7 +130,7 @@ function loadSong(i){
 let wantSound=true;
 function tryUnmute(){try{if(player&&player.isMuted&&player.isMuted()){player.unMute();player.setVolume(100);setTimeout(()=>{if(player.isMuted&&player.isMuted())msg('🔇 Muted by iPhone autoplay rules. Tap anywhere to turn sound on.');else msg('');},400);}}catch(x){}}
 ['pointerdown','touchend','click'].forEach(ev=>document.addEventListener(ev,()=>{try{if(player&&player.isMuted&&player.isMuted()){player.unMute();player.setVolume(100);setTimeout(()=>{if(!player.isMuted())msg('');},300);}}catch(x){}},{passive:true}));
-let ktvOn=LS.get('yl_ktv',false)===true,kSong=-1,kIdx='',kN=0,kRaf=0;
+let ktvOn=LS.get('yl_ktv',false)===true,kSong=-1,kIdx='',kN=0,kR=0,kRaf=0;
 function setKtv(on){ktvOn=on;LS.set('yl_ktv',on);document.body.classList.toggle('ktv',on);$('ktvBtn').classList.toggle('on',on);kSong=-1;if(on){window.scrollTo({top:0});if(!kRaf)kRaf=requestAnimationFrame(ktvFrame);}}
 function ktvDur(l,nx){const n=[...l.ja].length;const want=Math.max(1.5,n*0.38);return nx?Math.max(0.5,Math.min(nx.t-l.t-0.15,want)):want;}
 function ktvFrame(){
@@ -149,10 +148,11 @@ function ktvFrame(){
   const key=idx+'|'+(countdown?1:0);
   if(key!==kIdx){kIdx=key;const c=$('ktvCur');c.textContent='';
     if(showCur){[...cur.ja].forEach(ch=>{const sp=document.createElement('span');sp.textContent=ch;c.appendChild(sp);});}
-    $('ktvRo').textContent=showCur?cur.ro:'';
-    $('ktvNext').textContent=nx?nx.ja:'';$('ktvNextRo').textContent=nx?nx.ro:'';kN=-1;}
+    const ro=$('ktvRo');ro.textContent='';if(showCur){cur.ro.split(' ').filter(Boolean).forEach(w=>{const wd=document.createElement('span');wd.className='w';[...w].forEach(ch=>{const sp=document.createElement('span');sp.textContent=ch;wd.appendChild(sp);});ro.appendChild(wd);});}
+    $('ktvNext').textContent=nx?nx.ja:'';$('ktvNextRo').textContent=nx?nx.ro:'';kN=-1;kR=-1;}
   if(nx&&(countdown||(!cur&&nx.t-t<=4))){$('ktvDots').textContent='●'.repeat(Math.max(1,Math.min(4,Math.ceil(nx.t-t))));}else $('ktvDots').textContent='';
   if(showCur){const sp=$('ktvCur').children;const n=sp.length;const k=Math.floor(p*n+0.0001);if(k!==kN){for(let i=0;i<n;i++)sp[i].className=i<k?'on':'';kN=k;}}
+  if(showCur){const rs=$('ktvRo').querySelectorAll('span:not(.w)');const n2=rs.length;const k2=Math.floor(p*n2+0.0001);if(k2!==kR){for(let i=0;i<n2;i++)rs[i].className=i<k2?'on':'';kR=k2;}}
   const tot=player.getDuration?player.getDuration():0;if(tot)$('ktvBar').firstChild.style.width=Math.min(100,Math.max(0,(t-offset)/tot*100))+'%';
 }
 $('ktvBtn').onclick=()=>setKtv(!ktvOn);$('ktvExit').onclick=()=>setKtv(false);
@@ -184,7 +184,6 @@ function doSync(l){
   offset=Math.max(-30,Math.min(30,Math.round((l.t-player.getCurrentTime())*100)/100));
   setArmed(false);showOff();msg('Synced: offset '+(offset>=0?'+':'')+offset.toFixed(2)+'s saved for this song.');setTimeout(()=>{if(!armed)msg('');},4000);
 }
-$('rstBtn').onclick=()=>{delete offs[curSong];LS.set('yl_offs',offs);offset=legacy;showOff0();cur=-2;tick();msg('Offset for this song reset.');setTimeout(()=>msg(''),3000);};
 $('expBtn').onclick=()=>{
   const ks=Object.keys(offs).map(Number).filter(k=>offs[k]!==0&&k>=0&&k<SONGS.length).sort((a,b)=>a-b);
   const t=ks.length?('YL1 '+ks.map(k=>k+'='+(offs[k]>=0?'+':'')+offs[k].toFixed(2)).join(' ')):'YL1 (no saved offsets)';
