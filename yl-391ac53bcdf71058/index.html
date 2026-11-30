@@ -24,6 +24,8 @@ h1{font-size:17px;font-weight:700}
 #vbox{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden}
 #player{position:absolute;inset:0;width:100%;height:100%}
 #bar{display:flex;align-items:center;gap:8px;padding:10px 14px;flex-wrap:wrap}
+#bar1{display:flex;align-items:center;justify-content:space-between;gap:5px;padding:8px 0 0}
+#bar1 button{background:var(--card);border:1px solid var(--line);color:var(--tx);border-radius:8px;padding:8px 8px;font-size:13px;white-space:nowrap}
 #bar button{background:var(--card);border:1px solid var(--line);color:var(--tx);border-radius:8px;padding:7px 11px;font-size:13px}
 #cyc{background:var(--card);border:1px solid var(--line);color:var(--tx);border-radius:8px;padding:7px 11px;font-size:13px}
 #cyc.on,#cycTop.on{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700}
@@ -51,14 +53,11 @@ footer{color:var(--dim);font-size:11px;padding:22px 16px 30px;line-height:1.6}
 <button id="cycTop" type="button">🔁 Start random cycle</button>
 <div id="picker"></div>
 <div id="stage">
-  <div id="vwrap"><div id="vbox"><div id="player"></div></div></div>
+  <div id="vwrap"><div id="vbox"><div id="player"></div></div>
+    <div id="bar1"><button id="mBtn" type="button">−0.25s</button><span id="off">+0.00s</span><button id="pBtn" type="button">+0.25s</button><button id="roBtn" type="button">Romaji: on</button><button id="skip" type="button">⏭ Next</button></div>
+  </div>
   <div id="bar">
-    <button id="roBtn" type="button">Romaji: on</button>
-    <button id="mBtn" type="button">−0.25s</button>
-    <span id="off">+0.00s</span>
-    <button id="pBtn" type="button">+0.25s</button>
     <button id="cyc" type="button">🔁 Cycle: off</button>
-    <button id="skip" type="button">⏭ Next</button>
     <button id="rstBtn" type="button">Reset song</button>
     <button id="expBtn" type="button">📧 Export offsets</button>
   </div>
