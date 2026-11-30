@@ -138,7 +138,15 @@ $('expBtn').onclick=()=>{
   const t=ks.length?('YL1 '+ks.map(k=>k+'='+(offs[k]>=0?'+':'')+offs[k].toFixed(2)).join(' ')):'YL1 (no saved offsets)';
   const ta=$('exp');ta.value=t;ta.style.display='block';ta.focus();ta.select();
   let ok=false;try{ta.setSelectionRange(0,t.length);ok=document.execCommand('copy');}catch(e){}
-  if(ks.length){const body=t+'\n\n(YOASOBI lyrics page offsets: song number = seconds)';const href='mailto:dqa05b@mail.instinct.com?subject='+encodeURIComponent('YOASOBI offsets')+'&body='+encodeURIComponent(body);const al=document.createElement('a');al.href=href;document.body.appendChild(al);al.click();al.remove();}
+  if(ks.length){
+    const body=t+'\n\n(YOASOBI lyrics page offsets: song number = seconds)';
+    const mailto=()=>{const al=document.createElement('a');al.href='mailto:dqa05b@mail.instinct.com?subject='+encodeURIComponent('YOASOBI offsets')+'&body='+encodeURIComponent(body);document.body.appendChild(al);al.click();al.remove();};
+    msg('Sending to Instinct…');
+    fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:'7beef495-b792-4877-bc18-f88ff5d1f158',subject:'YOASOBI offsets',from_name:'YOASOBI lyrics page',message:body,botcheck:''})})
+      .then(r=>r.json()).then(d=>{if(d&&d.success){msg('Sent to Instinct ✓ ('+ks.length+' song'+(ks.length>1?'s':'')+'). Thank you!');}else throw new Error('fail');})
+      .catch(()=>{msg('Auto-send failed. Opening your mail app instead (just tap Send).');mailto();});
+    return;
+  }
   if(!ok&&navigator.clipboard){navigator.clipboard.writeText(t).then(()=>msg('Copied. Paste it to Instinct in WhatsApp.'),()=>msg('Select the text and copy it, then paste to Instinct in WhatsApp.'));}
   else msg(ok?'Copied. Paste it to Instinct in WhatsApp.':'Select the text and copy it, then paste to Instinct in WhatsApp.');
 };
