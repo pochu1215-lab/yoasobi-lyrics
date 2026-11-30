@@ -35,6 +35,26 @@ h1{font-size:17px;font-weight:700}
 #exp{display:none;margin:0 14px 8px;width:calc(100% - 28px);background:var(--card);color:var(--tx);border:1px solid var(--line);border-radius:8px;padding:8px;font-size:13px;font-family:monospace}
 #bar button.arm{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700}
 #off{color:var(--acc2);font-size:13px;min-width:56px;text-align:center}
+
+#ktv{display:none;position:relative;min-height:calc(100vh - 300px);padding:18px 16px 70px;text-align:center;background:radial-gradient(120% 80% at 50% 0%,#3b1a5e 0%,#1a1040 45%,#080a1a 100%);overflow:hidden}
+body.ktv #ktv{display:block}
+body.ktv #bar,body.ktv #sinfo,body.ktv #lyrics,body.ktv footer,body.ktv #cycTop{display:none}
+#ktvTop{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;text-align:left}
+#ktvTitle{font-size:19px;font-weight:800;letter-spacing:.5px;color:#fff;text-shadow:0 0 12px #ff5d8f}
+#ktvArt{font-size:12px;color:#c9b8ff;margin-top:2px}
+#ktvExit{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:999px;padding:6px 12px;font-size:12px;white-space:nowrap}
+#ktvMain{margin-top:34px;min-height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+#ktvCur{font-size:clamp(26px,8.2vw,42px);font-weight:800;line-height:1.35;color:#fff;overflow-wrap:anywhere;text-shadow:0 2px 0 #000,0 0 18px rgba(0,0,0,.6)}
+#ktvCur span{color:#fff;transition:color .08s}
+#ktvCur span.on{color:#ff4f9a;text-shadow:0 0 14px #ff4f9a,0 2px 0 #000}
+#ktvRo{margin-top:10px;font-size:clamp(13px,3.8vw,17px);color:#8fd3ff;line-height:1.35;min-height:22px}
+#ktvDots{height:34px;font-size:26px;letter-spacing:10px;color:#ffd24a;text-shadow:0 0 12px #ffb300}
+#ktvNext{margin-top:36px;font-size:clamp(17px,5vw,24px);font-weight:600;color:#7d86b8;line-height:1.35}
+#ktvNextRo{font-size:12px;color:#566091;margin-top:4px}
+#ktvBar{position:absolute;left:0;right:0;bottom:0;height:5px;background:rgba(255,255,255,.1)}
+#ktvBar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff4f9a,#ffd24a)}
+body.noromaji #ktvRo,body.noromaji #ktvNextRo{display:none}
+#ktvBtn.on{background:var(--acc)!important;border-color:var(--acc)!important;color:#fff;font-weight:700}
 #lyrics{padding:0 14px}
 .ln{padding:9px 12px;border-radius:10px;cursor:pointer;transition:background .15s,opacity .15s;opacity:.45}
 .ln .ro{color:var(--dim);font-size:12.5px;line-height:1.35}
@@ -58,9 +78,13 @@ footer{color:var(--dim);font-size:11px;padding:22px 16px 30px;line-height:1.6}
   </div>
   <div id="bar">
     <button id="cyc" type="button">🔁 Cycle: off</button>
+    <button id="ktvBtn" type="button">🎤 KTV mode</button>
     <button id="rstBtn" type="button">Reset song</button>
     <button id="expBtn" type="button">📧 Export offsets</button>
   </div>
+  <div id="ktv"><div id="ktvTop"><div><div id="ktvTitle"></div><div id="ktvArt">YOASOBI</div></div><button id="ktvExit" type="button">✕ Exit KTV</button></div>
+    <div id="ktvMain"><div id="ktvDots"></div><div id="ktvCur"></div><div id="ktvRo"></div></div>
+    <div id="ktvNext"></div><div id="ktvNextRo"></div><div id="ktvBar"><i></i></div></div>
   <div id="syncMsg"></div>
   <textarea id="exp" rows="3" readonly></textarea>
   <div id="sinfo"></div>
@@ -102,11 +126,37 @@ function loadSong(i){
   if(!player){
     player=new YT.Player('player',{videoId:vid,playerVars:{playsinline:1,rel:0,autoplay:1,mute:1},events:{onReady:e=>{try{e.target.mute();e.target.playVideo();}catch(x){}},onStateChange:e=>{if(e.data===YT.PlayerState.PLAYING){startTick();tryUnmute();}if(e.data===YT.PlayerState.ENDED&&cycle)nextRandom();},onError:()=>{if(cycle)setTimeout(nextRandom,1500);}}});
   }else{player.loadVideoById(vid);try{player.playVideo();}catch(x){}startTick();}
-  window.scrollTo({top:0});
+  window.scrollTo({top:0});if(ktvOn&&!kRaf)kRaf=requestAnimationFrame(ktvFrame);
 }
 let wantSound=true;
 function tryUnmute(){try{if(player&&player.isMuted&&player.isMuted()){player.unMute();player.setVolume(100);setTimeout(()=>{if(player.isMuted&&player.isMuted())msg('🔇 Muted by iPhone autoplay rules. Tap anywhere to turn sound on.');else msg('');},400);}}catch(x){}}
 ['pointerdown','touchend','click'].forEach(ev=>document.addEventListener(ev,()=>{try{if(player&&player.isMuted&&player.isMuted()){player.unMute();player.setVolume(100);setTimeout(()=>{if(!player.isMuted())msg('');},300);}}catch(x){}},{passive:true}));
+let ktvOn=LS.get('yl_ktv',false)===true,kSong=-1,kIdx='',kN=0,kRaf=0;
+function setKtv(on){ktvOn=on;LS.set('yl_ktv',on);document.body.classList.toggle('ktv',on);$('ktvBtn').classList.toggle('on',on);kSong=-1;if(on){window.scrollTo({top:0});if(!kRaf)kRaf=requestAnimationFrame(ktvFrame);}}
+function ktvDur(l,nx){const n=[...l.ja].length;const want=Math.max(1.5,n*0.38);return nx?Math.max(0.5,Math.min(nx.t-l.t-0.15,want)):want;}
+function ktvFrame(){
+  kRaf=0;if(!ktvOn)return;kRaf=requestAnimationFrame(ktvFrame);
+  if(curSong===null||!player||!player.getCurrentTime)return;
+  const L=SONGS[curSong].lines;let t=0;try{t=player.getCurrentTime()+offset;}catch(e){return;}
+  if(kSong!==curSong){kSong=curSong;kIdx='';$('ktvTitle').textContent=SONGS[curSong].title;}
+  let idx=-1;for(let j=0;j<L.length;j++){if(L[j].t<=t)idx=j;else break;}
+  const cur=idx>=0?L[idx]:null,nx=L[idx+1]||null;
+  const dur=cur?ktvDur(cur,nx):0;const p=cur?Math.max(0,Math.min(1,(t-cur.t)/dur)):0;
+  const endT=cur?cur.t+dur:0;
+  const gapAfter=nx?(nx.t-endT):0;
+  const countdown=!!nx&&t>=endT&&(nx.t-t)<=4&&gapAfter>=6;
+  const showCur=!!cur&&!countdown;
+  const key=idx+'|'+(countdown?1:0);
+  if(key!==kIdx){kIdx=key;const c=$('ktvCur');c.textContent='';
+    if(showCur){[...cur.ja].forEach(ch=>{const sp=document.createElement('span');sp.textContent=ch;c.appendChild(sp);});}
+    $('ktvRo').textContent=showCur?cur.ro:'';
+    $('ktvNext').textContent=nx?nx.ja:'';$('ktvNextRo').textContent=nx?nx.ro:'';kN=-1;}
+  if(nx&&(countdown||(!cur&&nx.t-t<=4))){$('ktvDots').textContent='●'.repeat(Math.max(1,Math.min(4,Math.ceil(nx.t-t))));}else $('ktvDots').textContent='';
+  if(showCur){const sp=$('ktvCur').children;const n=sp.length;const k=Math.floor(p*n+0.0001);if(k!==kN){for(let i=0;i<n;i++)sp[i].className=i<k?'on':'';kN=k;}}
+  const tot=player.getDuration?player.getDuration():0;if(tot)$('ktvBar').firstChild.style.width=Math.min(100,Math.max(0,(t-offset)/tot*100))+'%';
+}
+$('ktvBtn').onclick=()=>setKtv(!ktvOn);$('ktvExit').onclick=()=>setKtv(false);
+if(ktvOn){document.body.classList.add('ktv');$('ktvBtn').classList.add('on');}
 function startTick(){if(timer)clearInterval(timer);timer=setInterval(tick,120);}
 function tick(){
   if(!player||!player.getCurrentTime||curSong===null)return;
@@ -118,7 +168,7 @@ function tick(){
   [...lyr.children].forEach((d,j)=>{d.classList.toggle('act',j===idx);d.classList.toggle('past',j<idx);});
   if(idx>=0){const el=lyr.children[idx];const r=el.getBoundingClientRect();
     const target=window.scrollY+r.top-window.innerHeight*0.55;
-    if(!armed)window.scrollTo({top:target,behavior:'smooth'});}
+    if(!armed&&!ktvOn)window.scrollTo({top:target,behavior:'smooth'});}
 }
 $('roBtn').textContent='Romaji: '+(showRo?'on':'off');
 $('roBtn').onclick=()=>{showRo=!showRo;LS.set('yl_showRo',showRo);$('roBtn').textContent='Romaji: '+(showRo?'on':'off');document.body.classList.toggle('noromaji',!showRo);};
