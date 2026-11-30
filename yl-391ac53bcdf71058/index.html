@@ -100,10 +100,13 @@ function loadSong(i){
   document.body.classList.toggle('noromaji',!showRo);
   const vid=SONGS[i].video;
   if(!player){
-    player=new YT.Player('player',{videoId:vid,playerVars:{playsinline:1,rel:0},events:{onStateChange:e=>{if(e.data===YT.PlayerState.PLAYING)startTick();if(e.data===YT.PlayerState.ENDED&&cycle)nextRandom();},onError:()=>{if(cycle)setTimeout(nextRandom,1500);}}});
-  }else{player.loadVideoById(vid);startTick();}
+    player=new YT.Player('player',{videoId:vid,playerVars:{playsinline:1,rel:0,autoplay:1,mute:1},events:{onReady:e=>{try{e.target.mute();e.target.playVideo();}catch(x){}},onStateChange:e=>{if(e.data===YT.PlayerState.PLAYING){startTick();tryUnmute();}if(e.data===YT.PlayerState.ENDED&&cycle)nextRandom();},onError:()=>{if(cycle)setTimeout(nextRandom,1500);}}});
+  }else{player.loadVideoById(vid);try{player.playVideo();}catch(x){}startTick();}
   window.scrollTo({top:0});
 }
+let wantSound=true;
+function tryUnmute(){try{if(player&&player.isMuted&&player.isMuted()){player.unMute();player.setVolume(100);setTimeout(()=>{if(player.isMuted&&player.isMuted())msg('🔇 Muted by iPhone autoplay rules. Tap anywhere to turn sound on.');else msg('');},400);}}catch(x){}}
+['pointerdown','touchend','click'].forEach(ev=>document.addEventListener(ev,()=>{try{if(player&&player.isMuted&&player.isMuted()){player.unMute();player.setVolume(100);setTimeout(()=>{if(!player.isMuted())msg('');},300);}}catch(x){}},{passive:true}));
 function startTick(){if(timer)clearInterval(timer);timer=setInterval(tick,120);}
 function tick(){
   if(!player||!player.getCurrentTime||curSong===null)return;
