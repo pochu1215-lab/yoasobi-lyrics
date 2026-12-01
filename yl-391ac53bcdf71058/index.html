@@ -168,7 +168,7 @@ function loadSong(i){
   document.body.classList.toggle('noromaji',!showRo);
   const vid=SONGS[i].video;
   if(!player){
-    player=new YT.Player('player',{videoId:vid,playerVars:{playsinline:1,rel:0,autoplay:1,mute:1},events:{onReady:e=>{try{e.target.mute();e.target.playVideo();}catch(x){}},onStateChange:e=>{if(e.data===YT.PlayerState.PLAYING){startTick();tryUnmute();}if(e.data===YT.PlayerState.ENDED){releaseWake();if(cycle)nextRandom();}},onError:()=>{if(cycle)setTimeout(nextRandom,1500);}}});
+    player=new YT.Player('player',{videoId:vid,playerVars:{playsinline:1,rel:0,autoplay:1,mute:1},events:{onReady:e=>{try{e.target.mute();e.target.playVideo();}catch(x){}},onStateChange:e=>{if(e.data===YT.PlayerState.PLAYING){startTick();tryUnmute();try{if('mediaSession' in navigator)navigator.mediaSession.playbackState='playing';}catch(x){}}if(e.data===YT.PlayerState.PAUSED){try{if('mediaSession' in navigator)navigator.mediaSession.playbackState='paused';}catch(x){}}if(e.data===YT.PlayerState.ENDED){releaseWake();if(cycle)nextRandom();}},onError:()=>{if(cycle)setTimeout(nextRandom,1500);}}});
   }else{player.loadVideoById(vid);try{player.playVideo();}catch(x){}startTick();}
   window.scrollTo({top:0});if(ktvOn&&!kRaf)kRaf=requestAnimationFrame(ktvFrame);
 }
