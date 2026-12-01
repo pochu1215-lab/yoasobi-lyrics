@@ -206,6 +206,7 @@ function startTick(){if(timer)clearInterval(timer);timer=setInterval(tick,120);}
 function tick(){
   if(!player||!player.getCurrentTime||curSong===null)return;
   if(player.getPlayerState&&player.getPlayerState()!==1)return;
+  try{if('mediaSession' in navigator)navigator.mediaSession.playbackState='playing';}catch(e){}
   const t=player.getCurrentTime()+offset;
   const lines=SONGS[curSong].lines;let idx=lines.length-1;
   for(let j=0;j<lines.length;j++){if(lines[j].t>t){idx=j-1;break;}}
